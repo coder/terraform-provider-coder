@@ -71,6 +71,7 @@ func TestProviderMuxSchema(t *testing.T) {
 	for name := range sdkProvider.ResourcesMap {
 		assert.Contains(t, resp.ResourceSchemas, name)
 	}
+	assert.Contains(t, resp.DataSourceSchemas, "coder_foundation")
 }
 
 // coderFactory serves the provider the same way main does, through the mux

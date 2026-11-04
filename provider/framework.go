@@ -66,7 +66,9 @@ func (*frameworkProvider) Configure(context.Context, fwprovider.ConfigureRequest
 }
 
 func (*frameworkProvider) DataSources(context.Context) []func() datasource.DataSource {
-	return nil
+	return []func() datasource.DataSource{
+		newFoundationDataSource,
+	}
 }
 
 func (*frameworkProvider) Resources(context.Context) []func() resource.Resource {
