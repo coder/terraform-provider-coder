@@ -57,6 +57,7 @@ resource "coder_env" "git_author_email" {
 - `session_token` (String, Sensitive) Session token for authenticating with a Coder deployment. It is regenerated every time a workspace is started.
 - `ssh_private_key` (String, Sensitive) The user's generated SSH private key.
 - `ssh_public_key` (String) The user's generated SSH public key.
+- `timezone` (String) The timezone of the user.
 
 <a id="nestedatt--rbac_roles"></a>
 ### Nested Schema for `rbac_roles`

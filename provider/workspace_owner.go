@@ -59,6 +59,10 @@ func workspaceOwnerDataSource() *schema.Resource {
 				_ = rd.Set("login_type", loginType)
 			}
 
+			if timezone := os.Getenv("CODER_WORKSPACE_OWNER_TIMEZONE"); timezone != "" {
+				_ = rd.Set("timezone", timezone)
+			}
+
 			var rbacRoles []map[string]string
 			if rolesRaw, ok := os.LookupEnv("CODER_WORKSPACE_OWNER_RBAC_ROLES"); ok {
 				if err := json.NewDecoder(strings.NewReader(rolesRaw)).Decode(&rbacRoles); err != nil {
@@ -127,6 +131,11 @@ func workspaceOwnerDataSource() *schema.Resource {
 				Type:        schema.TypeString,
 				Computed:    true,
 				Description: "The type of login the user has.",
+			},
+			"timezone": {
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "The timezone of the user.",
 			},
 			"rbac_roles": {
 				Type: schema.TypeList,
